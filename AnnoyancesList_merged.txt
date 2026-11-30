@@ -4,7 +4,7 @@
 !------------------------------------------------------------
 
 ! Title: ⚙️ Dandelion Sprout's Annoyances List
-! Version: 18October2026v1-Compilation
+! Version: 30November2026v1-Compilation
 ! Expires: 18 hours
 ! Description: This list is made in the style of Fanboy's and AdGuard's annoyances lists, to show that I can make a just as good such annoyances list as them. It combines many of my proudest and most frequently maintained international lists, as a proof-of-concept and as a curated list for simplicity's sake.
 ! Homepage: https://github.com/DandelionSprout/adfilt/blob/master/Wiki/General-info.md#-english
@@ -33962,7 +33962,7 @@ qwant.com##div[data-testid=containerWeb] div[class=""]:first-of-type:has(a[data-
 
 [Adblock Plus 3.15]
 ! Title: ⛵️ Anti-"«Add as a preferred source on Google» widgets on non-Google sites" List
-! Version: 18October2026v1-Alpha
+! Version: 30November2026v1-Alpha
 ! Description: In late 2025, widgets to add various newssites to the user's Google account's Google News "Preferred Sources" list began showing up on those various newssites' articles. This list removes those widgets.
 ! Homepage: https://github.com/DandelionSprout/adfilt
 
@@ -33996,7 +33996,8 @@ sourceforge.net###preferred-source-button
 ! 25. sep. 2026 https://www.diskpart.com/password/how-to-get-your-local-computer-password-on-windows-11-0725.html
 diskpart.com##.theme-side
 ! 25. sep. 2026 https://geekrewind.com/how-to-set-up-ssh-key-login-with-windows-11/
-~google.*,~google,~goog##.gr-google-follow##.google-addus:not(html,body)
+~google.*,~google,~goog##.gr-google-follow
+~google.*,~google,~goog##.google-addus:not(html,body)
 ! pcgamesnCOM (30/09/2026)
 ~google.*,~google,~goog##.legion-preferred-source:not(html,body)
 ! sports•yahoo•com (02/10/2026)
@@ -34007,6 +34008,10 @@ diskpart.com##.theme-side
 ~google.*,~google,~goog##.google-follow-link:not(html,body)
 ! https://www•180•no/varsel/nummer/(...) (16/10/2026)
 ~google.*,~google,~goog##.cc-google-preferred-source:not(html,body)
+! thetechoutlookCOM (30/10/2026)
+~google.*,~google,~goog##.bottom-google-badge:not(html,body)
+~google.*,~google,~goog##.meta-google-badge:not(html,body)
+~google.*,~google,~goog##.google-news-btn:not(html,body)
 
 ! END: Anti«GooglePreferredSource»List.txt
 
@@ -41914,5 +41919,11 @@ qwant.com##div[class*=" "]:has(+ footer):has(a[href^="https://chromewebstore."])
 
 ! "The Bee Movie" spam results when searching with GitHub's main search bar
 github.com##div[class^=Result-module__Result__]:has(span.search-match:has-text(/^.*(Bee going down|the tension level out here is unbelievable|Ken, could you close the window please).*$/))
+
+! Makes curved media boxes square, thus unhiding their corners.
+! https://new•reddit•com/r/soccer/comments/1xa21s8/norwegian_3rd_division_strong_winds_blow_away_the/ (19/10/2026)
+reddit.com##div[slot=post-media-container]:style(border-radius:unset!important)
+! (30/11/2026)
+discord.com##div:is([class^=oneByOneGrid],[class^=visualMediaItemContainer],[class^=mosaicItem],[class^="imageWrapper "]):style(border-radius:0!important)
 
 ! END: AnnoyancesList
