@@ -1,4 +1,4 @@
-import urllib.request, urllib.parse, re, sys
+import urllib.error, urllib.request, urllib.parse, re, sys
 
 BASE = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/"
 ENTRY_POINT = "AnnoyancesList"  # sin .txt, así vive en el repo
@@ -28,7 +28,12 @@ def fetch(path_encoded):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 return r.read().decode('utf-8', errors='replace')
-        except Exception:
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                sys.stderr.write(f"HTTP {exc.code} fetching {candidate}: {exc.reason}\n")
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            sys.stderr.write(f"ERROR fetching {candidate}: {exc}\n")
             continue
     return None
 

@@ -1,26 +1,22 @@
 # adfilt-flattened
 
-Versión aplanada (flattened) de la **AnnoyancesList** de
-[DandelionSprout/adfilt](https://github.com/DandelionSprout/adfilt), con todas
-las directivas `!#include` resueltas y fusionadas en un solo archivo.
+Versión aplanada de AnnoyancesList de [DandelionSprout/adfilt](https://github.com/DandelionSprout/adfilt), con todas las directivas `!#include` resueltas y fusionadas en un solo archivo.
 
-Los adblockers (Brave, AdGuard, uBO) **no** resuelven `!#include` en listas
-custom de terceros, solo en listas que el propio vendor empaqueta. Este repo
-fusiona todos los includes en un único `.txt` plano y lo regenera solo vía
-GitHub Actions (cron diario + disparo manual), sin servidor.
+Los bloqueadores de anuncios (Brave, AdGuard, uBO) no resuelven `!#include` en listas personalizadas de terceros, solo en listas empaquetadas por el proveedor. Este repositorio reúne los includes en un único archivo de texto plano y lo regenera cada día mediante GitHub Actions.
 
 ## Uso en Brave
 
-`brave://settings/shields/filters` → *Add custom filter list*:
+En `brave://settings/shields/filters`, dentro de la opción Add custom filter list, agrega esta URL:
 
-```
+```text
 https://raw.githubusercontent.com/EmileBri/adfilt-flattened/main/AnnoyancesList_merged.txt
 ```
 
 ## Cómo funciona
 
-- `scripts/merge.py` — fetch recursivo de la lista raíz y de cada `!#include`,
-  normalizando encoding de URL (las rutas del repo fuente mezclan `%20` con
-  caracteres unicode sin encodear).
-- `.github/workflows/update-filterlist.yml` — cron 06:00 UTC + `workflow_dispatch`;
-  regenera el archivo y hace commit + push solo si hubo cambios.
+- `scripts/merge.py` descarga de forma recursiva la lista raíz y cada `!#include`, normalizando la codificación de URL porque las rutas del repositorio fuente mezclan `%20` con caracteres Unicode sin codificar.
+- `.github/workflows/update-filterlist.yml` ejecuta el proceso cada día a las 06:00 UTC (o de forma manual con `workflow_dispatch`) y confirma cambios solo cuando el archivo varía.
+
+## Licencia y atribución
+
+La licencia MIT de este repositorio cubre `scripts/merge.py` y el flujo de trabajo en `.github/workflows/`. Las reglas contenidas en `AnnoyancesList_merged.txt` provienen del proyecto original [DandelionSprout/adfilt](https://github.com/DandelionSprout/adfilt) y conservan su atribución y licencia correspondientes.
